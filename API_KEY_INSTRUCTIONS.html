@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Key Setup Instructions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-content {
+            margin-left: 56px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .step-content ol {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .visual-example {
+            background: #e9ecef;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e9ecef;
+            color: #666;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather Dashboard Setup</h1>
+        <p class="subtitle">Follow these simple steps to get your weather dashboard running</p>
+
+        <!-- Step 1 -->
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                <span>Get Your Free API Key</span>
+            </div>
+            <div class="step-content">
+                <p>You need a free API key from OpenWeatherMap to fetch weather data.</p>
+                
+                <ol>
+                    <li>Click the button below to visit OpenWeatherMap:</li>
+                </ol>
+                
+                <a href="https://openweathermap.org/api" target="_blank" class="link">
+                    🔗 Go to OpenWeatherMap API
+                </a>
+
+                <ol start="2">
+                    <li>Click <strong>"Sign Up"</strong> in the top right corner</li>
+                    <li>Fill in the registration form with your details</li>
+                    <li>Verify your email address</li>
+                    <li>Log in to your account</li>
+                    <li>Navigate to <strong>"API Keys"</strong> section</li>
+                    <li>Copy your default API key</li>
+                </ol>
+
+                <div class="warning">
+                    <strong>⏰ Important:</strong> Your API key may take 10-15 minutes to activate after creation. Be patient!
+                </div>
+
+                <div class="visual-example">
+                    <strong>Your API key will look like this:</strong>
+                    <div class="code-block">abc123def456ghi789jkl012mno345pq</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                <span>Configure the Application</span>
+            </div>
+            <div class="step-content">
+                <p>Now you need to add your API key to the application.</p>
+                
+                <ol>
+                    <li>Open the <span class="highlight">script.js</span> file with any text editor</li>
+                    <li>Find line 3 at the very top of the file</li>
+                    <li>You'll see this code:</li>
+                </ol>
+
+                <div class="code-block">const API_KEY = 'YOUR_API_KEY_HERE';</div>
+
+                <ol start="4">
+                    <li>Replace <span class="highlight">YOUR_API_KEY_HERE</span> with your actual API key:</li>
+                </ol>
+
+                <div class="code-block">const API_KEY = 'abc123def456ghi789jkl012mno345pq';</div>
+
+                <ol start="5">
+                    <li>Save the file (Ctrl+S or Cmd+S)</li>
+                </ol>
+
+                <div class="warning">
+                    <strong>⚠️ Make sure:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>Keep the single quotes around your API key</li>
+                        <li>No extra spaces before or after the key</li>
+                        <li>Copy the entire key</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                <span>Run the Application</span>
+            </div>
+            <div class="step-content">
+                <p>You're almost there! Now let's run the application.</p>
+                
+                <ol>
+                    <li>Make sure all files are in the same folder:
+                        <div class="visual-example">
+                            <strong>📁 weather-dashboard/</strong><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;📄 index.html<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;📄 style.css<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;📄 script.js<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;📄 README.md
+                        </div>
+                    </li>
+                    <li>Double-click <span class="highlight">index.html</span> to open it in your browser</li>
+                    <li>Or right-click → Open With → Your Browser</li>
+                </ol>
+
+                <div class="success">
+                    <strong>✅ Success!</strong> Your weather dashboard should now be running and showing weather data for New York by default.
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                <span>Start Using the Dashboard</span>
+            </div>
+            <div class="step-content">
+                <p>Here's how to use your new weather dashboard:</p>
+                
+                <ul style="list-style: none; margin-left: 0;">
+                    <li style="margin-bottom: 1rem;">
+                        <strong>🔍 Search Weather:</strong><br>
+                        Type any city name in the search bar and press Enter
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>🌓 Toggle Dark Mode:</strong><br>
+                        Click the sun/moon icon in the top right corner
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>📜 View History:</strong><br>
+                        Your last 5 searches appear in the sidebar - click to reload
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>🔄 Auto-Refresh:</strong><br>
+                        Weather updates automatically every 60 seconds
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>⌨️ Keyboard Shortcuts:</strong><br>
+                        Ctrl+K (focus search) | Ctrl+D (toggle dark mode) | Enter (search)
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">?</span>
+                <span>Troubleshooting</span>
+            </div>
+            <div class="step-content">
+                <p><strong>Problem: "Please add your OpenWeatherMap API key"</strong></p>
+                <p>→ You forgot to replace YOUR_API_KEY_HERE in script.js</p>
+                <br>
+
+                <p><strong>Problem: "Invalid API key"</strong></p>
+                <p>→ Wait 10-15 minutes for your API key to activate</p>
+                <p>→ Check for typos or extra spaces in your API key</p>
+                <br>
+
+                <p><strong>Problem: "City not found"</strong></p>
+                <p>→ Check the spelling of the city name</p>
+                <p>→ Try adding country code: "London,UK" or "Paris,FR"</p>
+                <br>
+
+                <p><strong>Problem: Weather not loading</strong></p>
+                <p>→ Check your internet connection</p>
+                <p>→ Press F12 to open browser console and check for errors</p>
+                <p>→ Verify your API key is active at openweathermap.org</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎉 Enjoy Your Weather Dashboard!</h3>
+            <p>For more detailed information, check the README.md file</p>
+            <p style="margin-top: 1rem; color: #999;">Built with ❤️ using Vanilla JavaScript</p>
+        </div>
+    </div>
+</body>
+</html>

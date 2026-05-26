@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-Time Weather Dashboard - Get live weather updates for any city">
+    <title>Real-Time Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="white"/>
+                    <path d="M12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6ZM12 16C9.79 16 8 14.21 8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16Z" fill="white"/>
+                </svg>
+                <h1>Weather</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z" fill="currentColor"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" id="historyBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 3C8.03 3 4 7.03 4 12H1L4.89 15.89L4.96 16.03L9 12H6C6 8.13 9.13 5 13 5C16.87 5 20 8.13 20 12C20 15.87 16.87 19 13 19C11.07 19 9.32 18.21 8.06 16.94L6.64 18.36C8.27 19.99 10.51 21 13 21C17.97 21 22 16.97 22 12C22 7.03 17.97 3 13 3Z" fill="currentColor"/>
+                    </svg>
+                    Search History
+                </a>
+                <a href="#" class="nav-item" id="settingsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.14 12.94C19.18 12.64 19.2 12.33 19.2 12C19.2 11.68 19.18 11.36 19.13 11.06L21.16 9.48C21.34 9.34 21.39 9.07 21.28 8.87L19.36 5.55C19.24 5.33 18.99 5.26 18.77 5.33L16.38 6.29C15.88 5.91 15.35 5.59 14.76 5.35L14.4 2.81C14.36 2.57 14.16 2.4 13.92 2.4H10.08C9.84 2.4 9.65 2.57 9.61 2.81L9.25 5.35C8.66 5.59 8.12 5.92 7.63 6.29L5.24 5.33C5.02 5.25 4.77 5.33 4.65 5.55L2.74 8.87C2.62 9.08 2.66 9.34 2.86 9.48L4.89 11.06C4.84 11.36 4.8 11.69 4.8 12C4.8 12.31 4.82 12.64 4.87 12.94L2.84 14.52C2.66 14.66 2.61 14.93 2.72 15.13L4.64 18.45C4.76 18.67 5.01 18.74 5.23 18.67L7.62 17.71C8.12 18.09 8.65 18.41 9.24 18.65L9.6 21.19C9.65 21.43 9.84 21.6 10.08 21.6H13.92C14.16 21.6 14.36 21.43 14.39 21.19L14.75 18.65C15.34 18.41 15.88 18.09 16.37 17.71L18.76 18.67C18.98 18.75 19.23 18.67 19.35 18.45L21.27 15.13C21.39 14.91 21.34 14.66 21.15 14.52L19.14 12.94ZM12 15.6C10.02 15.6 8.4 13.98 8.4 12C8.4 10.02 10.02 8.4 12 8.4C13.98 8.4 15.6 10.02 15.6 12C15.6 13.98 13.98 15.6 12 15.6Z" fill="currentColor"/>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="recent-searches">
+                <h3>Recent Searches</h3>
+                <div id="recentSearchesList" class="search-list">
+                    <!-- Recent searches will be populated here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-container">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                    </svg>
+                    <input type="text" id="cityInput" class="search-input" placeholder="Location, Place" autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="white"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="header-right">
+                    <div class="auto-refresh">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 6V9L16 5L12 1V4C7.58 4 4 7.58 4 12C4 13.57 4.46 15.03 5.24 16.26L6.7 14.8C6.25 13.97 6 13.01 6 12C6 8.69 8.69 6 12 6ZM18.76 7.74L17.3 9.2C17.74 10.03 18 10.99 18 12C18 15.31 15.31 18 12 18V15L8 19L12 23V20C16.42 20 20 16.42 20 12C20 10.43 19.54 8.97 18.76 7.74Z" fill="currentColor"/>
+                        </svg>
+                        <span id="autoRefreshText">Auto refresh in 60s</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                </svg>
+                <span id="errorText"></span>
+                <button id="closeError" class="close-error">×</button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Settings Modal -->
+            <div id="settingsModal" class="settings-modal hidden">
+                <div class="settings-content">
+                    <div class="settings-header">
+                        <h2>⚙️ Settings</h2>
+                        <button id="closeSettings" class="close-settings">×</button>
+                    </div>
+
+                    <div class="settings-body">
+                        <!-- Notifications Section -->
+                        <div class="settings-section">
+                            <h3>🔔 Notifications</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Rain alerts</span>
+                                    <span class="setting-desc">Get notified when rain is expected</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="rainAlerts" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Storm alerts</span>
+                                    <span class="setting-desc">Severe weather warnings</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="stormAlerts" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Extreme temperature alerts</span>
+                                    <span class="setting-desc">High/low temperature warnings</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="tempAlerts" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Location Settings -->
+                        <div class="settings-section">
+                            <h3>📍 Location Settings</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Use current GPS location</span>
+                                    <span class="setting-desc">Automatically detect your location</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="useGPS">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Manual city search only</span>
+                                    <span class="setting-desc">Disable automatic location</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="manualSearch" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Language Selection -->
+                        <div class="settings-section">
+                            <h3>🌐 Language Selection</h3>
+                            <div class="setting-item-full">
+                                <select id="languageSelect" class="settings-select">
+                                    <option value="en" selected>English</option>
+                                    <option value="ta">Tamil (தமிழ்)</option>
+                                    <option value="hi">Hindi (हिन्दी)</option>
+                                    <option value="fr">French (Français)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Unit -->
+                        <div class="settings-section">
+                            <h3>🌡️ Temperature Unit</h3>
+                            <div class="setting-item-full">
+                                <select id="tempUnitSelect" class="settings-select">
+                                    <option value="metric" selected>Celsius (°C)</option>
+                                    <option value="imperial">Fahrenheit (°F)</option>
+                                    <option value="kelvin">Kelvin (K)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Auto Refresh -->
+                        <div class="settings-section">
+                            <h3>🔄 Auto Refresh</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Enable auto refresh</span>
+                                    <span class="setting-desc">Refresh weather every 60 seconds</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoRefreshToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- About -->
+                        <div class="settings-section">
+                            <h3>ℹ️ About</h3>
+                            <div class="about-info">
+                                <p><strong>Weather Dashboard</strong></p>
+                                <p>Version 1.0.0</p>
+                                <p>Powered by OpenWeatherMap API</p>
+                                <p>Database: MongoDB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-footer">
+                        <button id="saveSettings" class="btn-save">Save Settings</button>
+                        <button id="resetSettings" class="btn-reset">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Content -->
+            <div id="weatherContent" class="weather-content">
+                <!-- Current Weather Card -->
+                <div class="current-weather-card">
+                    <div class="weather-header">
+                        <div>
+                            <h2 id="cityName">New York, US</h2>
+                            <p id="currentDate" class="date-time">Friday, May 24, 2024 • 10:30 AM</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="weather-icon-large">
+                            <img id="weatherIcon" src="" alt="Weather Icon">
+                        </div>
+                        <div class="temperature-main">
+                            <h1 id="temperature">23°</h1>
+                            <span class="temp-unit">C</span>
+                        </div>
+                        <div class="weather-description">
+                            <p id="weatherCondition">Partly Cloudy</p>
+                            <div class="temp-range">
+                                <span id="tempMax">↑ 24°</span>
+                                <span id="tempMin">↓ 16°</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-details-grid">
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Feels like</p>
+                                <p id="feelsLike" class="detail-value">25° C</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C11.5 2 11 2.19 10.59 2.59L2.59 10.59C1.8 11.37 1.8 12.63 2.59 13.41L10.59 21.41C11.37 22.2 12.63 22.2 13.41 21.41L21.41 13.41C22.2 12.63 22.2 11.37 21.41 10.59L13.41 2.59C13 2.19 12.5 2 12 2Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Pressure</p>
+                                <p id="pressure" class="detail-value">1012 hPa</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.69L17.66 8.35C18.78 9.47 19.34 10.82 19.34 12.17C19.34 13.52 18.78 14.87 17.66 15.99C16.54 17.11 15.19 17.67 13.84 17.67C12.49 17.67 11.14 17.11 10.02 15.99C8.9 14.87 8.34 13.52 8.34 12.17C8.34 10.82 8.9 9.47 10.02 8.35L12 2.69Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Humidity</p>
+                                <p id="humidity" class="detail-value">60%</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8ZM20.94 11C20.48 6.83 17.17 3.52 13 3.06V1H11V3.06C6.83 3.52 3.52 6.83 3.06 11H1V13H3.06C3.52 17.17 6.83 20.48 11 20.94V23H13V20.94C17.17 20.48 20.48 17.17 20.94 13H23V11H20.94ZM12 19C8.13 19 5 15.87 5 12C5 8.13 8.13 5 12 5C15.87 5 19 8.13 19 12C19 15.87 15.87 19 12 19Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Visibility</p>
+                                <p id="visibility" class="detail-value">10 km</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.5 17C15.88 17 17 15.88 17 14.5C17 13.12 15.88 12 14.5 12C13.12 12 12 13.12 12 14.5C12 15.88 13.12 17 14.5 17ZM14.5 10C16.99 10 19 12.01 19 14.5C19 16.99 16.99 19 14.5 19C12.01 19 10 16.99 10 14.5C10 12.01 12.01 10 14.5 10ZM3.41 8.86L5.94 6.34L4.53 4.93L2 7.46L3.41 8.86ZM8 1H10V5H8V1ZM20.59 8.86L22 7.46L19.47 4.93L18.06 6.34L20.59 8.86Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Wind Speed</p>
+                                <p id="windSpeed" class="detail-value">14 km/h</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.76 4.84L4.96 3.05L3.55 4.46L5.34 6.25C4.5 7.5 4 9 4 10.5C4 14.64 7.36 18 11.5 18C15.64 18 19 14.64 19 10.5C19 6.36 15.64 3 11.5 3C10 3 8.5 3.5 7.25 4.34L6.76 4.84ZM11.5 16C8.46 16 6 13.54 6 10.5C6 9.5 6.26 8.55 6.71 7.71L16.29 17.29C15.45 17.74 14.5 18 13.5 18H11.5Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <p class="detail-label">Sunrise / Sunset</p>
+                                <p id="sunriseSunset" class="detail-value">5:27 AM / 8:20 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Day Forecast -->
+                <div class="forecast-section">
+                    <h3>5 Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-container">
+                        <!-- Forecast cards will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Additional Info Cards -->
+                <div class="info-cards">
+                    <div class="info-card air-quality">
+                        <div class="info-card-header">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.5 17C15.88 17 17 15.88 17 14.5C17 13.12 15.88 12 14.5 12C13.12 12 12 13.12 12 14.5C12 15.88 13.12 17 14.5 17ZM14.5 10C16.99 10 19 12.01 19 14.5C19 16.99 16.99 19 14.5 19C12.01 19 10 16.99 10 14.5C10 12.01 12.01 10 14.5 10Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <h4>Air Quality Index</h4>
+                                <p id="airQuality" class="info-value">Good</p>
+                            </div>
+                        </div>
+                        <div class="info-detail">
+                            <span>AQI</span>
+                            <span id="aqiValue">42</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card uv-index">
+                        <div class="info-card-header">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM2 13H4C4.55 13 5 12.55 5 12C5 11.45 4.55 11 4 11H2C1.45 11 1 11.45 1 12C1 12.55 1.45 13 2 13ZM20 13H22C22.55 13 23 12.55 23 12C23 11.45 22.55 11 22 11H20C19.45 11 19 11.45 19 12C19 12.55 19.45 13 20 13ZM11 2V4C11 4.55 11.45 5 12 5C12.55 5 13 4.55 13 4V2C13 1.45 12.55 1 12 1C11.45 1 11 1.45 11 2ZM11 20V22C11 22.55 11.45 23 12 23C12.55 23 13 22.55 13 22V20C13 19.45 12.55 19 12 19C11.45 19 11 19.45 11 20Z" fill="currentColor"/>
+                            </svg>
+                            <div>
+                                <h4>UV Index</h4>
+                                <p id="uvIndex" class="info-value">Moderate</p>
+                            </div>
+                        </div>
+                        <div class="info-detail">
+                            <span>UV</span>
+                            <span id="uvValue">5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
